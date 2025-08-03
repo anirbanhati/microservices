@@ -1,0 +1,15 @@
+spring:
+  config:
+    activate:
+      on-profile: "qa"
+build:
+  version: "1.5"
+accounts:
+  message: "Welcome to EazyBank accounts related local APIs "
+  contactDetails:
+    name: "qa - Developer"
+    email: "qa@eazybank.com"
+  onCallSupport:
+    - (555) 555-1234
+    - (555) 523-1345
+  
