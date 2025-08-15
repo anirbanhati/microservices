@@ -2,12 +2,20 @@ spring:
   application:
     name: configserver
   profiles:
-     active: native
-#    active: git
+#     active: native
+     active: git
   cloud:
     config:
       server:
         native:
           search-locations: "classpath:/config"
+        git:
+          uri: "https://github.com/anirbanhati/ebconfig.git"
+          default-label: cipher
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+encrypt:
+  key: "9f3b7c1e4a8d2f60"
 server:
   port: 8071 

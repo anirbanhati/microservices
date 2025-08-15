@@ -41,15 +41,15 @@ import jakarta.validation.constraints.Pattern;
 //@AllArgsConstructor
 public class AccountsController {
 	
-	@Autowired
-    IAccountsService iAccountsService;
+//	@Autowired
+//    IAccountsService iAccountsService;
 
-	/*
-	 * private final IAccountsService iAccountsService;
-	 * 
-	 * public AccountsController(IAccountsService iAccountsService) {
-	 * this.iAccountsService = iAccountsService; }
-	 */
+	
+	  private final IAccountsService iAccountsService;
+	  
+	  public AccountsController(IAccountsService iAccountsService) {
+	  this.iAccountsService = iAccountsService; }
+	 
 	
     @Autowired
     AccountContactDetails accountContactDetails;
