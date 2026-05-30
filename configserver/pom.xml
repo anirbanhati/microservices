@@ -39,18 +39,16 @@
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-config-server</artifactId>
 		</dependency>
-		<dependency>
+		<!--<dependency>
 		    <groupId>org.springframework.cloud</groupId>
 		    <artifactId>spring-cloud-starter-bus-amqp</artifactId>
-		    <!--<version>4.2.1</version>-->
+		    
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-config-monitor -->
+
 		<dependency>
 		    <groupId>org.springframework.cloud</groupId>
 		    <artifactId>spring-cloud-config-monitor</artifactId>
-		    <!--<version>4.3.0</version>
-		    <scope>runtime</scope>-->
-		</dependency>
+		</dependency>-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -81,7 +79,7 @@
 				<version>3.4.2</version>
 				<configuration>
 					<to>
-						<image>anirbanhati/${project.artifactId}:s6</image>
+						<image>anirbanhati/${project.artifactId}:s7</image>
 					</to>
 				</configuration>
 			</plugin>
