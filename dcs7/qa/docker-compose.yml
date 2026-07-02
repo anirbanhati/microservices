@@ -31,7 +31,7 @@ services:
 
   configserver:
     image: "anirbanhati/configserver:s7"
-    container_name: configserver-ms
+    container_name: configserver-msqa
     ports:
       - "8071:8071"
     healthcheck:
@@ -46,7 +46,7 @@ services:
 
   accounts:
     image: "anirbanhati/accounts:s7"
-    container_name: accounts-ms
+    container_name: accounts-msqa
     ports:
       - "8080:8080"
     environment:
@@ -63,7 +63,7 @@ services:
 
   loans:
     image: "anirbanhati/loans:s7"
-    container_name: loans-ms
+    container_name: loans-msqa
     ports:
       - "8090:8090"
     environment:
@@ -80,7 +80,7 @@ services:
 
   cards:
     image: "anirbanhati/cards:s7"
-    container_name: cards-ms
+    container_name: cards-msqa
     ports:
       - "9000:9000"
     environment:

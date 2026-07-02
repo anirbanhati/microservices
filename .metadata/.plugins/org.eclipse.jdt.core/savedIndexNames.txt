@@ -50,7 +50,6 @@ INDEX VERSION 1.131+D:\springws\microservicesms\.metadata\.plugins\org.eclipse.j
 2330551629.index
 2588704789.index
 2450510533.index
-141477583.index
 1564756279.index
 1087747489.index
 3205967052.index
