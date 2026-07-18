@@ -27,3 +27,11 @@ mvn spring-boot:build-image
 mvn compile jib:dockerBuild
 
 --------------/jib-------------------------------
+
+
+--------------port mgmt--------------------------
+
+netstat -ano | findstr :3306
+taskkill /PID 7396 /F
+
+---------------/port mgmt------------------------
