@@ -11,6 +11,24 @@ spring:
             locator:
               enabled: true
               lowerCaseServiceId: true
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 10s
+  data:
+    redis:
+      connect-timeout: 2s
+      host: localhost
+      port: 6379
+      timeout: 1s
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+#          jwk-set-uri: "http://localhost:7080/realms/master/protocol/openid-connect/certs"
+#          jwk-set-uri: "http://192.168.0.102:8080/realms/master/protocol/openid-connect/certs"
+          jwk-set-uri: "http://desktop-eg9vkmj:8080/realms/master/protocol/openid-connect/certs"
+
+
 
 management:
   endpoints:
@@ -34,4 +52,14 @@ logging:
   level:
     com:
       eazybytes:
-        gatewayserver: DEBUG
+        accounts: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+
+resilience4j.circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 10
+      permittedNumberOfCallsInHalfOpenState: 2
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10000

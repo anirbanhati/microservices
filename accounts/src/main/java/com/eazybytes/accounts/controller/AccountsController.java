@@ -1,5 +1,9 @@
 package com.eazybytes.accounts.controller;
 
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+import io.github.resilience4j.retry.annotation.Retry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -57,14 +61,33 @@ public class AccountsController {
 	private Environment environment;
     @Value("${build.version}")
     private String buildVersion;
+
+    private static Logger logger= LoggerFactory.getLogger(AccountsController.class);
+    @Retry(name = "sayhello",fallbackMethod = "sayhellofallback")
     @GetMapping("/hello")
     public ResponseEntity<String>  sayhello(){
+        logger.info("sayhello() invoked");
+        //throw new RuntimeException();
         return ResponseEntity.status(HttpStatus.OK).body("API_VERSION= "+buildVersion+"  JAVA_VERSION= "+environment.getProperty("JAVA_HOME"));
     }
+
+    public ResponseEntity<String>  sayhellofallback(Throwable throwable){
+        logger.info("sayhellofallback() invoked");
+        return ResponseEntity.status(HttpStatus.OK).body("API_VERSION= "+"0.00"+"  JAVA_VERSION= "+"not resolved");
+    }
     
+    @RateLimiter(name="welcome",fallbackMethod = "welcomefallback")
     @GetMapping("/welcome")
     public ResponseEntity<AccountContactDetails>  welcome(){
         return ResponseEntity.status(HttpStatus.OK).body(accountContactDetails);
+    }
+
+    public ResponseEntity<AccountContactDetails>  welcomefallback(Throwable throwable){
+        AccountContactDetails acd=new AccountContactDetails();
+        acd.setMessage("fallback");
+        acd.setContactDetails(null);
+        acd.setOnCallSupport(null);
+        return ResponseEntity.status(HttpStatus.OK).body(acd);
     }
     
     @Operation(
