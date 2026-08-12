@@ -44,10 +44,16 @@ public class CustomerServiceImpl implements ICustomerService {
 		customerDetailsDto.setAccountsDto(AccountsMapper.mapToAccountsDto(accounts, new AccountsDto()));
 		
 		ResponseEntity<LoansDto> loansdto=loansFeignClient.fetchLoansDetails(correlationId,mobileNumber);
-		customerDetailsDto.setLoansDto(loansdto.getBody());
+		if(loansdto!=null)
+		{
+			customerDetailsDto.setLoansDto(loansdto.getBody());
+		}
 		
 		ResponseEntity<CardsDto> cardsDto=cardsFeignClient.fetchCard(correlationId,mobileNumber);
-		customerDetailsDto.setCardsDto(cardsDto.getBody());
+		if(cardsDto!=null)
+		{
+			customerDetailsDto.setCardsDto(cardsDto.getBody());
+		}
 		
 		return customerDetailsDto;
 	}

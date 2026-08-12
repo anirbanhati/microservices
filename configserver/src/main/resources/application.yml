@@ -34,3 +34,7 @@ encrypt:
   key: "9f3b7c1e4a8d2f60"
 server:
   port: 8071 
+  
+logging:
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"

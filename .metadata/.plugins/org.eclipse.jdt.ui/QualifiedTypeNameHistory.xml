@@ -1,26 +1,2 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<qualifiedTypeNameHistroy>
-    <fullyQualifiedTypeName name="org.springframework.cloud.netflix.eureka.server.EnableEurekaServer"/>
-    <fullyQualifiedTypeName name="org.springframework.cloud.openfeign.EnableFeignClients"/>
-    <fullyQualifiedTypeName name="org.springframework.cloud.openfeign.FeignClient"/>
-    <fullyQualifiedTypeName name="org.springframework.validation.annotation.Validated"/>
-    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.GetMapping"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.repository.AccountsRepository"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.repository.CustomereRepository"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.service.client.LoansFeignClient"/>
-    <fullyQualifiedTypeName name="org.springframework.stereotype.Service"/>
-    <fullyQualifiedTypeName name="lombok.AllArgsConstructor"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.mapper.CustomerMapper"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.mapper.AccountsMapper"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.dto.AccountsDto"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.dto.LoansDto"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.dto.CardsDto"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.service.client.CardsFeignClient"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.controller.CustomerController"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.service.ICustomerService"/>
-    <fullyQualifiedTypeName name="com.eazybytes.accounts.dto.CustomerDetailsDto"/>
-    <fullyQualifiedTypeName name="org.springframework.http.ResponseEntity"/>
-    <fullyQualifiedTypeName name="org.aspectj.weaver.patterns.HasThisTypePatternTriedToSneakInSomeGenericOrParameterizedTypePatternMatchingStuffAnywhereVisitor"/>
-    <fullyQualifiedTypeName name="org.springframework.http.HttpStatusCode"/>
-    <fullyQualifiedTypeName name="org.apache.http.HttpStatus"/>
-</qualifiedTypeNameHistroy>
+<qualifiedTypeNameHistroy/>

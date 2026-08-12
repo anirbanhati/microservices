@@ -61,6 +61,7 @@ public class LoansController {
 	  +buildVersion+"  JAVA_VERSION= "+environment.getProperty("JAVA_HOME")); }
 	  
 	  @GetMapping("/welcome") public ResponseEntity<LoansContactInfoDto> welcome(){
+		  logger.debug("searched for support");
 	  return ResponseEntity.status(HttpStatus.OK).body(loansContactInfoDto); }
 	 
 	@Operation(summary = "Create Loan REST API", description = "REST API to create new loan inside EazyBank")

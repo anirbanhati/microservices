@@ -24,8 +24,11 @@ public class ResponseTraceFilter {
                     {
                         HttpHeaders requestHeaders=exchange.getRequest().getHeaders();
                         String correlationId= filterUtility.getCorrelationId(requestHeaders);
-                        logger.debug("updated correlationId={}",correlationId);
-                        exchange.getResponse().getHeaders().add(filterUtility.CORRELATION_ID,correlationId);
+                        if(!(exchange.getResponse().getHeaders().containsKey(filterUtility.CORRELATION_ID)))
+                        {
+                            logger.debug("updated correlationId={}", correlationId);
+                            exchange.getResponse().getHeaders().add(filterUtility.CORRELATION_ID, correlationId);
+                        }
                     }
             ));
         };
